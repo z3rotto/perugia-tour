@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perugia e Dintorni — Itinerario 11-12 Agosto 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #2d5016;
+    --green-light: #4a7c28;
+    --gold: #c4933c;
+    --gold-light: #e8d4a0;
+    --cream: #faf6ee;
+    --brown: #5a3e28;
+    --brown-light: #8b6f4a;
+    --brick: #a04030;
+    --sky: #d6e0ea;
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--green) 0%, #1a3a0a 100%);
+    color: white;
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: var(--cream);
+    border-radius: 40px 40px 0 0;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero .subtitle {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-top: 10px;
+    font-weight: 300;
+  }
+  .hero .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 400;
+  }
+
+  /* CONTAINER */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  /* SECTION TITLES */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 48px 0 24px;
+  }
+  .section-title .num {
+    background: var(--gold);
+    color: white;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--green);
+  }
+  .section-title h2 small {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--brown-light);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    background: var(--green);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-header .icon { font-size: 1.5rem; }
+  .card-header h3 { font-size: 1.05rem; font-weight: 600; }
+  .card-header h3 small {
+    font-weight: 400;
+    opacity: 0.75;
+    font-size: 0.85rem;
+    margin-left: 8px;
+  }
+  .card-body { padding: 20px 24px; }
+
+  /* TIMELINE */
+  .timeline { list-style: none; }
+  .timeline li {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0ebe0;
+    align-items: flex-start;
+  }
+  .timeline li:last-child { border-bottom: none; }
+  .timeline .time {
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 0.88rem;
+    white-space: nowrap;
+    min-width: 72px;
+    padding-top: 2px;
+  }
+  .timeline .desc { flex: 1; }
+  .timeline .desc strong { color: var(--green); }
+  .timeline .desc .note {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--brown-light);
+    margin-top: 2px;
+  }
+  .timeline .desc .tag {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--brown);
+    font-size: 0.72rem;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    font-weight: 500;
+  }
+
+  /* HOTEL GRID */
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .hotel-card {
+    background: white;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .hotel-card:hover { border-color: var(--gold); }
+  .hotel-card .stars { color: var(--gold); font-size: 0.85rem; }
+  .hotel-card .name { font-weight: 600; font-size: 0.95rem; margin: 4px 0; color: var(--green); }
+  .hotel-card .price { font-size: 1.25rem; font-weight: 800; color: var(--brick); }
+  .hotel-card .price small { font-weight: 400; font-size: 0.75rem; color: var(--brown-light); }
+  .hotel-card .meta { font-size: 0.8rem; color: var(--brown-light); margin-top: 6px; }
+  .hotel-card .meta span { margin-right: 8px; }
+  .hotel-card .badge-consiglio {
+    position: absolute;
+    top: -8px; right: 12px;
+    background: var(--brick);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .hotel-card.consigliato { border-color: var(--gold); border-width: 2px; }
+
+  /* SPECIAL SPOTLIGHT */
+  .spotlight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  @media (max-width: 640px) { .spotlight { grid-template-columns: 1fr; } }
+  .spot-item {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .spot-img {
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .spot-img .label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 8px 16px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .spot-body { padding: 16px 20px; }
+  .spot-body h4 { font-size: 1rem; color: var(--green); margin-bottom: 6px; }
+  .spot-body p { font-size: 0.85rem; color: var(--brown-light); line-height: 1.5; }
+  .spot-body .info {
+    font-size: 0.8rem;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0ebe0;
+    color: var(--brown);
+  }
+  .spot-body .info strong { color: var(--green); }
+
+  /* ITINERARY CARD (giornata) */
+  .day-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+  .day-card .day-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: white;
+  }
+  .day-card .day-header.day1 { background: linear-gradient(135deg, #2d5016, #4a7c28); }
+  .day-card .day-header.day2 { background: linear-gradient(135deg, #5a3e28, #8b6f4a); }
+  .day-card .day-header .day-num {
+    background: rgba(255,255,255,0.2);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+  .day-card .day-header .day-title { flex: 1; }
+  .day-card .day-header .day-title h3 { font-size: 1.15rem; }
+  .day-card .day-header .day-title small {
+    font-size: 0.82rem;
+    opacity: 0.8;
+    font-weight: 400;
+  }
+  .day-card .day-body { padding: 24px; }
+
+  /* DRIVE INFO */
+  .drive-info {
+    background: var(--sky);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.85rem;
+  }
+  .drive-info span { display: flex; align-items: center; gap: 6px; }
+  .drive-info strong { color: var(--green); }
+
+  /* MAP ROUTE */
+  .route-overview {
+    background: linear-gradient(135deg, #f0ebe0, #e8dcc8);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .route-overview h4 {
+    font-size: 0.95rem;
+    color: var(--green);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .route-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .route-step:last-child { margin-bottom: 0; }
+  .route-step .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .route-step .dot.green { background: var(--green); }
+  .route-step .dot.gold { background: var(--gold); }
+  .route-step .dot.red { background: var(--brick); }
+  .route-step .line {
+    width: 2px; height: 24px;
+    background: #ccc;
+    margin-left: 5px;
+  }
+  .route-step .name { font-weight: 500; font-size: 0.9rem; flex: 1; }
+  .route-step .km { font-size: 0.8rem; color: var(--brown-light); }
+
+  /* TIPS */
+  .tips {
+    background: var(--gold-light);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .tips h4 { color: var(--brown); font-size: 0.95rem; margin-bottom: 8px; }
+  .tips ul { list-style: none; padding: 0; }
+  .tips li {
+    font-size: 0.85rem;
+    padding: 4px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+  .tips li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* BUDGET */
+  .budget-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .budget-table th {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--gold);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .budget-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0ebe0;
+  }
+  .budget-table .total { font-weight: 700; color: var(--brick); font-size: 1rem; }
+  .budget-table .total td { border-top: 2px solid var(--gold); border-bottom: none; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.82rem;
+    color: var(--brown-light);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .card-body { padding: 16px; }
+    .day-card .day-body { padding: 16px; }
+    .timeline li { gap: 10px; }
+    .timeline .time { min-width: 60px; font-size: 0.8rem; }
+    .hotel-grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 16px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <h1>Perugia <span>&</span> Dintorni</h1>
+  <p class="subtitle">Itinerario on the road · 11–12 Agosto 2026 · da Mestre in auto</p>
+  <div class="badge-row">
+    <span class="badge">🚗 Partenza Mestre</span>
+    <span class="badge">🏨 1 notte a Perugia</span>
+    <span class="badge">🗺️ 2 giorni · 3 regioni</span>
+    <span class="badge">🏰 Rocchetta Mattei</span>
+    <span class="badge">💧 Sorgente del Tevere</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HOTEL -->
+  <div class="section-title">
+    <div class="num">🏨</div>
+    <h2>Scegli dove dormire <small>Martedì 11 Agosto · 1 notte · camera doppia</small></h2>
+  </div>
+
+  <div class="hotel-grid">
+    <div class="hotel-card consigliato">
+      <span class="badge-consiglio">⭐ consigliato</span>
+      <div class="stars">★★★★</div>
+      <div class="name">Best Western Quattrotorri</div>
+      <div class="price">85 € <small>/ camera</small></div>
+      <div class="meta">📍 Perugia · <span>✅ Parcheggio gratis</span><span>🐾 Pet friendly</span></div>
+    </div>
+    <div class="hotel-card">
+      <div class="stars">★★★</div>
+      <div class="name">Montebello Park Hotel</div>
+      <div class="price">83 € <small>/ camera</small></div>
+      <div class="meta">📍 Perugia · <span>✅ Parcheggio gratis</span><span>🏊 Piscina!</span></div>
+    </div>
+    <div class="hotel-card">
+      <div class="stars">★★★</div>
+      <div class="name">Ilgo Hotel</div>
+      <div class="price">58 € <small>/ camera</small></div>
+      <div class="meta">📍 Perugia · <span>✅ Parcheggio gratis</span><span>🥐 Colazione</span></div>
+    </div>
+    <div class="hotel-card">
+      <div class="stars">★★★★</div>
+      <div class="name">Perugia Park Hotel</div>
+      <div class="price">94 € <small>/ camera</small></div>
+      <div class="meta">📍 Perugia · <span>✅ Parcheggio</span><span>🏊 Piscina + spa</span></div>
+    </div>
+  </div>
+  <p style="font-size:0.82rem;color:var(--brown-light);margin:-8px 0 20px;">
+    * Prezzi aggiornati Google Hotels per l'11-12 agosto 2026, tasse incluse, 2 adulti.
+  </p>
+
+  <!-- GIORNO 1: MARTEDÌ 11 -->
+  <div class="section-title">
+    <div class="num">1</div>
+    <h2>Martedì 11 Agosto <small>Partenza da Mestre · Perugia</small></h2>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header day1">
+      <div class="day-num">1</div>
+      <div class="day-title">
+        <h3>🚗 Da Mestre a Perugia · Esplorazione della città</h3>
+        <small>~350 km · 3h30 di auto</small>
+      </div>
+    </div>
+    <div class="day-body">
+
+      <div class="drive-info">
+        <span>🛣️ <strong>Percorso:</strong> A4 → A1 → uscita Valdichiana → Raccordo Perugia</span>
+        <span>⛽ <strong>Pedaggi:</strong> ~€45 A/R</span>
+        <span>🕐 <strong>Partenza:</strong> 8:00 → arrivo ~11:30</span>
+      </div>
+
+      <ul class="timeline">
+        <li>
+          <div class="time">8:00</div>
+          <div class="desc">
+            <strong>Partenza da Mestre</strong>
+            <span class="note">Fai il pieno prima di partire — in Umbria i prezzi sono simili ma meglio partire carichi.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">11:30</div>
+          <div class="desc">
+            <strong>Arrivo a Perugia</strong>
+            <span class="note">Parcheggia al <strong>Park Terminal Piano</strong> (scale mobili → centro storico) o al parcheggio dell'hotel se in centro.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">12:00</div>
+          <div class="desc">
+            <strong>🍝 Pranzo in centro</strong>
+            <span class="note">Trattoria tipica: strangozzi al tartufo, umbrichelli, torta al testo. Consiglio: <em>Osteria a Priori</em> o <em>La Taverna</em>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">13:30</div>
+          <div class="desc">
+            <strong>Piazza IV Novembre & Fontana Maggiore</strong>
+            <span class="note">Il salotto di Perugia. Ammira la fontana duecentesca di Nicola & Giovanni Pisano, il Palazzo dei Priori e la Cattedrale di San Lorenzo.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">14:30</div>
+          <div class="desc">
+            <strong>Galleria Nazionale dell'Umbria</strong> <span class="tag">🎨 2h</span>
+            <span class="note">Capolavori di Perugino, Pinturicchio, Beato Angelico, Piero della Francesca. Ingresso ~€8.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">16:30</div>
+          <div class="desc">
+            <strong>Rocca Paolina & Corso Vannucci</strong>
+            <span class="note">Passeggiata nella fortezza rinascimentale sotterranea (ingresso gratuito), poi a spasso per Corso Vannucci tra negozi e caffè storici.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">18:00</div>
+          <div class="desc">
+            <strong>Check-in in hotel</strong>
+            <span class="note">Sistemati, doccia, relax. Poi aperitivo con vista dalla <strong>Terrazza del Cardinale</strong>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">20:00</div>
+          <div class="desc">
+            <strong>🌙 Cena tipica umbra</strong>
+            <span class="note">Cinghiale in umido, tartufo nero, vino Sagrantino di Montefalco. Consiglio: <em>Ristorante Il Cantinone</em> o <em>Al Mangiar Bene</em>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">22:00</div>
+          <div class="desc">
+            <strong>Passeggiata serale in centro</strong>
+            <span class="note">Perugia di notte è magica — le piazze illuminate, i vicoli del centro storico, la vista sulle colline umbre.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="tips">
+        <h4>💡 Consigli per Perugia</h4>
+        <ul>
+          <li>Il centro storico si gira tutto a piedi — NON serve la macchina</li>
+          <li>Le scale mobili di Rocca Paolina ti portano dal parcheggio al centro gratis</li>
+          <li>Se hai tempo, visita anche il <strong>Pozzo Etrusco</strong> (ingresso €3, 15 min)</li>
+          <li>Prendi un Bacio Perugina artigianale — qui è nato!</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GIORNO 2: MERCOLEDÌ 12 -->
+  <div class="section-title">
+    <div class="num">2</div>
+    <h2>Mercoledì 12 Agosto <small>Check-out · Sorgente del Tevere · Rocchetta Mattei · Rientro</small></h2>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header day2">
+      <div class="day-num">2</div>
+      <div class="day-title">
+        <h3>🗺️ Tour on the road: Umbria → Emilia Romagna → Veneto</h3>
+        <small>~500 km totali, 7-8h di guida + soste</small>
+      </div>
+    </div>
+    <div class="day-body">
+
+      <!-- ROUTE OVERVIEW -->
+      <div class="route-overview">
+        <h4>🗺️ Panoramica del percorso</h4>
+        <div class="route-step">
+          <div class="dot green"></div>
+          <div class="name">🚗 Perugia — partenza ore 8:00</div>
+          <div class="km"></div>
+        </div>
+        <div class="route-step">
+          <div class="dot gold"></div>
+          <div class="name">💧 Sorgente del Tevere (Monte Fumaiolo)</div>
+          <div class="km">~2h · 120 km</div>
+        </div>
+        <div class="route-step">
+          <div class="dot gold"></div>
+          <div class="name">🏰 Rocchetta Mattei (Grizzana Morandi)</div>
+          <div class="km">~2,5h · 130 km</div>
+        </div>
+        <div class="route-step">
+          <div class="dot red"></div>
+          <div class="name">🏁 Arrivo a Mestre</div>
+          <div class="km">~2,5h · 200 km</div>
+        </div>
+      </div>
+
+      <ul class="timeline">
+        <li>
+          <div class="time">8:00</div>
+          <div class="desc">
+            <strong>Colazione & Check-out dall'hotel</strong>
+            <span class="note">Fai colazione e prepara i bagagli. Se possibile, lascia la macchina carica e pronta.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">8:30</div>
+          <div class="desc">
+            <strong>🚗 Partenza verso la Sorgente del Tevere</strong>
+            <span class="tag">E45 nord</span>
+            <span class="note">Perugia → E45 (direzione Cesena) → uscita "Monte Fumaiolo · Balze". Strada panoramica nell'Appennino.</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- TAPPA 1: TEVERE -->
+      <div class="spotlight">
+        <div class="spot-item">
+          <div class="spot-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('https://picsum.photos/800/400?random=1');">
+            <div class="label">💧 Sorgente del Tevere</div>
+          </div>
+          <div class="spot-body">
+            <h4>Monte Fumaiolo · 1.268 m</h4>
+            <p>Qui nasce il "fiume sacro ai destini di Roma". Una colonna di travertino con aquila imperiale e tre teste di lupa segna la sorgente, immersa in una splendida faggeta secolare.</p>
+            <div class="info">
+              <strong>🚗 Da Perugia:</strong> 2h · 120 km via E45<br>
+              <strong>🕐 Visita:</strong> 30-45 min (sentiero 15 min nella faggeta)<br>
+              <strong>🎫 Ingresso:</strong> Gratuito<br>
+              <strong>📍 Parcheggio:</strong> "Parcheggio Fumaiolo Tevere" (gratuito)
+            </div>
+          </div>
+        </div>
+
+        <!-- TAPPA 2: ROCCHETTA -->
+        <div class="spot-item">
+          <div class="spot-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('https://picsum.photos/800/400?random=2');">
+            <div class="label">🏰 Rocchetta Mattei</div>
+          </div>
+          <div class="spot-body">
+            <h4>Grizzana Morandi (BO) · Appennino Bolognese</h4>
+            <p>Un castello da favola che fonde stili moresco, medievale, gotico e Liberty. Cortile dei Leoni (come l'Alhambra), cappella ispirata alla moschea di Cordova. Sembra uscito da un libro di fiabe!</p>
+            <div class="info">
+              <strong>🚗 Dalla sorgente Tevere:</strong> 2h · 130 km<br>
+              <strong>🕐 Visita:</strong> 1h15 (SOLO su prenotazione, visita guidata obbligatoria)<br>
+              <strong>🎫 Ingresso:</strong> €12 a persona<br>
+              <strong>⚠️ FONDA MENTALE:</strong> Prenota sul sito <strong>rocchetta-mattei.it</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="timeline">
+        <li>
+          <div class="time">10:30</div>
+          <div class="desc">
+            <strong>💧 Arrivo alla Sorgente del Tevere</strong>
+            <span class="tag">30-45 min</span>
+            <span class="note">Parcheggia e percorri il sentiero nella faggeta (15 min). Ammira la stele con l'aquila, la vasca, la piccola cascata. Curiosità: Mussolini spostò il confine regionale perché la sorgente fosse in Emilia-Romagna, sua terra natale.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">11:15</div>
+          <div class="desc">
+            <strong>🚗 Verso Rocchetta Mattei</strong>
+            <span class="tag">130 km · 2-2,5h</span>
+            <span class="note">Monte Fumaiolo → E45 (nord) → A14 → A1 → Sasso Marconi → SS64 → Grizzana Morandi. Oppure via SS Porrettana (più panoramica ma più lenta).</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">13:00</div>
+          <div class="desc">
+            <strong>🍝 Pranzo in zona</strong>
+            <span class="note">Ti consiglio di pranzare a <strong>Grizzana Morandi</strong> o a <strong>Riola di Vergato</strong> prima della visita. Cucina bolognese: tagliatelle al ragù, lasagne, crescentine.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">14:30</div>
+          <div class="desc">
+            <strong>🏰 Visita Rocchetta Mattei</strong>
+            <span class="tag">1h15 · PRENOTATA</span>
+            <span class="note"><strong>⚠️ PRENOTAZIONE OBBLIGATORIA</strong> sul sito rocchetta-mattei.it. La visita è solo guidata. Da non perdere: il Cortile dei Leoni, la Cappella in stile moresco, la Sala dei Novanta, la tomba del conte Mattei.</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">16:00</div>
+          <div class="desc">
+            <strong>🚗 Rientro verso Mestre</strong>
+            <span class="tag">200 km · 2,5h</span>
+            <span class="note">Grizzana Morandi → SS64 → A1 (Bologna) → A4 (Venezia) → Mestre. Ultimo caffè prima di ripartire!</span>
+          </div>
+        </li>
+        <li>
+          <div class="time">18:30</div>
+          <div class="desc">
+            <strong>🏁 Arrivo a Mestre</strong>
+            <span class="note">Fine del viaggio! 🎉</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="tips" style="background: #ffe8cc;">
+        <h4>⚠️ Importante — Rocchetta Mattei</h4>
+        <ul>
+          <li><strong>PRENOTAZIONE OBBLIGATORIA</strong> sul sito <strong>rocchetta-mattei.it</strong> — le visite guidate hanno posti limitati</li>
+          <li>Costo: €12/persona (visita guidata inclusa, ~1h15)</li>
+          <li>Non si può visitare autonomamente, solo con guida</li>
+          <li>Disponibilità limitata in agosto — prenota <strong>subito</strong></li>
+          <li>Parcheggio gratuito vicino all'ingresso</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CURIOSITÀ -->
+  <div class="section-title">
+    <div class="num">✨</div>
+    <h2>Curiosità sulle tappe</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">💧</div>
+      <h3>La Sorgente del Tevere <small>Monte Fumaiolo 1.268 m</small></h3>
+    </div>
+    <div class="card-body">
+      <ul class="timeline" style="font-size:0.9rem;">
+        <li>
+          <div class="time">🗺️</div>
+          <div class="desc">Il Tevere è il <strong>terzo fiume italiano</strong> per lunghezza (405 km) dopo Po e Adige</div>
+        </li>
+        <li>
+          <div class="time">🏛️</div>
+          <div class="desc">La stele fu inaugurata il <strong>15 agosto 1934</strong> da Mussolini, che fece spostare il confine Toscana-Emilia Romagna per far ricadere la sorgente nella sua provincia (Forlì)</div>
+        </li>
+        <li>
+          <div class="time">🌳</div>
+          <div class="desc">Il sentiero d'accesso attraversa una <strong>faggeta secolare</strong> con alberi plurisecolari — uno dei boschi più suggestivi dell'Appennino</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">🏰</div>
+      <h3>Rocchetta Mattei <small>Grizzana Morandi (BO)</small></h3>
+    </div>
+    <div class="card-body">
+      <ul class="timeline" style="font-size:0.9rem;">
+        <li>
+          <div class="time">👤</div>
+          <div class="desc">Costruita dal <strong>Conte Cesare Mattei</strong> (1809-1896), inventore dell'<em>elettromeopatia</em>, una pratica medica alternativa che gli diede fama mondiale</div>
+        </li>
+        <li>
+          <div class="time">🎨</div>
+          <div class="desc">Stili mescolati: <strong>neomedievale, neorinascimentale, moresco, Liberty</strong>. Il Cortile dei Leoni è ispirato all'Alhambra di Granada, la Cappella alla Mezquita di Cordova</div>
+        </li>
+        <li>
+          <div class="time">🎬</div>
+          <div class="desc">Alcune sale sono state set cinematografici, tra cui per un film di <strong>Marco Bellocchio</strong> con Claudia Cardinale</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="section-title">
+    <div class="num">💰</div>
+    <h2>Budget stimato <small>2 persone, tutto incluso</small></h2>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="padding:0;">
+      <table class="budget-table">
+        <thead>
+          <tr><th>Voce</th><th>Dettaglio</th><th style="text-align:right">Costo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>⛽ Carburante</td><td>~850 km A/R × 7L/100km × 1,80 €/L</td><td style="text-align:right">~107 €</td></tr>
+          <tr><td>🛣️ Pedaggi</td><td>A4 + A1 + A14 A/R</td><td style="text-align:right">~55 €</td></tr>
+          <tr><td>🏨 Hotel</td><td>Camera doppia 1 notte (es. Quattrotorri 85€)</td><td style="text-align:right">~85 €</td></tr>
+          <tr><td>🍝 Pasti</td><td>2 pranzi + 1 cena + colazioni per 2</td><td style="text-align:right">~100 €</td></tr>
+          <tr><td>🎫 Ingressi</td><td>Galleria Nazionale (8€) + Rocchetta Mattei (12€×2)</td><td style="text-align:right">~32 €</td></tr>
+          <tr><td>🎲 Extra</td><td>Caffè, aperitivo, souvenir, snack</td><td style="text-align:right">~30 €</td></tr>
+          <tr class="total"><td colspan="2"><strong>TOTALE indicativo</strong></td><td style="text-align:right"><strong>~409 €</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LINK UTILI -->
+  <div class="section-title">
+    <div class="num">🔗</div>
+    <h2>Link utili</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px;">
+    <a href="https://www.rocchetta-mattei.it/" target="_blank" style="background:white;border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--brown);box-shadow:var(--shadow);font-size:0.9rem;font-weight:500;">
+      🏰 Rocchetta Mattei — <span style="color:var(--green);">Prenota visita</span>
+    </a>
+    <a href="https://www.booking.com/city/it/perugia.it.html" target="_blank" style="background:white;border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--brown);box-shadow:var(--shadow);font-size:0.9rem;font-weight:500;">
+      🏨 Booking.com — <span style="color:var(--green);">Hotel Perugia</span>
+    </a>
+    <a href="https://www.kayak.it/Hotel-a-Perugia.12468.hotel.ksp?checkin=2026-08-11&checkout=2026-08-12&adults=2" target="_blank" style="background:white;border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--brown);box-shadow:var(--shadow);font-size:0.9rem;font-weight:500;">
+      🔍 Kayak — <span style="color:var(--green);">Confronta prezzi</span>
+    </a>
+    <a href="https://www.google.com/maps/dir/Perugia/Sorgente+del+Tevere,+Verghereto/Rocchetta+Mattei,+Grizzana+Morandi/Mestre" target="_blank" style="background:white;border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--brown);box-shadow:var(--shadow);font-size:0.9rem;font-weight:500;">
+      🗺️ Google Maps — <span style="color:var(--green);">Percorso completo</span>
+    </a>
+  </div>
+
+</div>
+
+<footer class="footer">
+  Itinerario generato il 2 Luglio 2026 · Buon viaggio! 🚗
+</footer>
+
+</body>
+</html>
